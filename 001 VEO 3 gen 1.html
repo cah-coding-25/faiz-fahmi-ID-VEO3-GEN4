@@ -1,0 +1,1421 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Veo3 Studio - Smart Video Creator</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <!-- Icon Font for a modern look (using Font Awesome via CDN) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="logo-container">
+            <i class="fas fa-video logo-icon"></i>
+            <!-- Logo Text Group containing Title, Attribution, and Tagline -->
+            <div class="logo-text-group">
+                <h1 class="logo-title" data-lang-key="title">VEO3 Studio</h1>
+                <!-- Attribution and Date as requested -->
+                <p class="logo-attribution">
+                    <span class="attribution-by">BY Faiz_Fahmi_ID</span>
+                    <span class="attribution-since">Since 2025</span>
+                </p>
+                <span class="tagline" data-lang-key="tagline">Smart Video Creator</span>
+            </div>
+        </div>
+        <div class="header-controls">
+            <!-- Language Switcher -->
+            <div class="lang-switcher">
+                <label for="language-select" class="lang-label" data-lang-key="lang">Bahasa</label>
+                <select id="language-select">
+                    <option value="id" selected>🇮🇩 Indonesia</option>
+                    <option value="en">🇬🇧 English</option>
+                    <option value="es">🇪🇸 Español</option>
+                    <option value="fr">🇫🇷 Français</option>
+                    <option value="de">🇩🇪 Deutsch</option>
+                    <option value="pt">🇧🇷 Português (BR)</option>
+                    <option value="zh">🇨🇳 中文 (简体)</option>
+                    <option value="ja">🇯🇵 日本語</option>
+                    <option value="ar">🇸🇦 العربية</option>
+                </select>
+            </div>
+            <!-- API Key Buttons -->
+            <button id="show-key-modal-btn" class="header-btn primary-btn" data-lang-key="key_button">Masukkan API Key</button>
+            <button id="remove-key-btn" class="header-btn danger-btn hidden" data-lang-key="key_delete">Hapus API Key</button>
+        </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="container">
+        <!-- Notification Area -->
+        <div id="notification-area" class="notification-area"></div>
+
+        <!-- Left Card: Video Generator Form -->
+        <div class="card form-card">
+            <h2 class="card-title" data-lang-key="form_title">Pengaturan Pembuatan Video</h2>
+            <form id="video-generator-form">
+                
+                <!-- Prompt Input -->
+                <div class="form-group">
+                    <label for="prompt" data-lang-key="prompt_label">Deskripsi Prompt Video</label>
+                    <textarea id="prompt" rows="3" required data-lang-key="prompt_placeholder"></textarea>
+                </div>
+
+                <!-- Settings Grid -->
+                <div class="settings-grid">
+                    
+                    <!-- Aspect Ratio -->
+                    <div class="form-group">
+                        <label for="ratio" data-lang-key="ratio_label">Rasio Aspek</label>
+                        <select id="ratio">
+                            <option value="16:9">16:9 (Landscape)</option>
+                            <option value="9:16">9:16 (Portrait)</option>
+                            <option value="1:1">1:1 (Square)</option>
+                            <option value="4:3">4:3</option>
+                            <option value="21:9">21:9 (Cinematic)</option>
+                        </select>
+                    </div>
+
+                    <!-- Resolution -->
+                    <div class="form-group">
+                        <label for="resolution" data-lang-key="resolution_label">Resolusi</label>
+                        <select id="resolution">
+                            <option value="720p">720p</option>
+                            <option value="1080p" selected>1080p (Full HD)</option>
+                            <option value="4k">4K (UHD)</option>
+                        </select>
+                    </div>
+
+                    <!-- Duration -->
+                    <div class="form-group">
+                        <label for="duration" data-lang-key="duration_label">Durasi (d)</label>
+                        <select id="duration">
+                            <option value="5">5 detik</option>
+                            <option value="10" selected>10 detik</option>
+                            <option value="20">20 detik</option>
+                            <option value="30">30 detik</option>
+                            <option value="60">60 detik</option>
+                        </select>
+                    </div>
+
+                    <!-- Sound Toggle -->
+                    <div class="form-group toggle-group">
+                        <label data-lang-key="sound_label">Suara ON/OFF</label>
+                        <div class="toggle-switch">
+                            <input type="checkbox" id="sound-toggle" checked>
+                            <label for="sound-toggle" class="slider"></label>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Status and Generate Button -->
+                <div class="status-area">
+                    <p class="status-text" id="status-text" data-lang-key="status_ready">Siap untuk membuat.</p>
+                    <button type="submit" id="generate-btn" class="generate-btn primary-btn" data-lang-key="generate">Buat Video</button>
+                </div>
+            </form>
+        </div>
+
+        <!-- Right Card: Video Output -->
+        <div class="card output-card">
+            <h2 class="card-title" data-lang-key="output_title">Output Video</h2>
+            <div class="video-preview-container">
+                <video id="video-preview" controls poster="https://placehold.co/1920x1080/0d0c1b/8B5CF6?text=VE03+STUDIO+OUTPUT" muted></video>
+                <div class="video-overlay hidden" id="video-loading-overlay">
+                    <div class="spinner"></div>
+                </div>
+            </div>
+            
+            <div class="output-actions">
+                <button id="download-btn" class="action-btn success-btn" disabled data-lang-key="download"><i class="fas fa-download"></i> Unduh</button>
+                <button id="share-btn" class="action-btn secondary-btn" disabled data-lang-key="share"><i class="fas fa-share-alt"></i> Bagikan</button>
+            </div>
+        </div>
+    </main>
+
+    <!-- API Key Modal -->
+    <div id="api-key-modal" class="modal hidden">
+        <div class="modal-content">
+            <h3 data-lang-key="key_modal_title">Masukkan API Key Veo3</h3>
+            <span class="close-btn" onclick="hideModal('api-key-modal')">&times;</span>
+            <p>Simpan API Key Anda di sini. Kunci hanya disimpan di peramban Anda (LocalStorage) dan tidak akan pernah disimpan di kode sumber.</p>
+            <input type="password" id="api-key-input" placeholder="Kunci rahasia Anda di sini..." data-lang-key="key_modal_placeholder">
+            <div class="modal-actions">
+                <button id="save-key-btn" class="primary-btn" data-lang-key="key_modal_save">Simpan Kunci</button>
+                <button type="button" class="secondary-btn" data-lang-key="key_modal_close" onclick="hideModal('api-key-modal')">Tutup</button>
+            </div>
+        </div>
+    </div>
+
+<style>
+/* style.css */
+:root {
+    --color-primary-start: #6D28D9; /* Ungu sedang */
+    --color-primary-end: #3B82F6; /* Biru sedang */
+    --color-background: #0D0C1B; /* Dark Blue/Black */
+    --color-card-bg: #1A1832; /* Slightly Lighter Dark Card */
+    --color-text-light: #E5E7EB; /* Light Gray */
+    --color-text-accent: #93C5FD; /* Light Blue Accent */
+    --color-text-subtle: #9CA3AF; /* Subtle Gray */
+    --color-success: #10B981;
+    --color-danger: #EF4444;
+    --border-radius: 12px;
+    --transition-speed: 0.3s;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background: linear-gradient(135deg, var(--color-background), #18112b);
+    color: var(--color-text-light);
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    line-height: 1.6;
+}
+
+/* --- Utility Classes --- */
+.hidden { display: none !important; }
+
+/* --- Header Styling --- */
+.header {
+    background-color: var(--color-card-bg);
+    padding: 1.5rem 5vw;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 2px solid var(--color-primary-start);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.logo-container {
+    display: flex;
+    align-items: center;
+}
+
+.logo-icon {
+    font-size: 2rem;
+    color: var(--color-text-accent);
+    margin-right: 0.75rem;
+    background: linear-gradient(90deg, var(--color-primary-start), var(--color-primary-end));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/* New: Group for title and attribution */
+.logo-text-group {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.logo-title {
+    font-size: 1.75rem;
+    font-weight: 700;
+    margin: 0;
+    color: var(--color-text-light);
+}
+
+/* New: Attribution Styling */
+.logo-attribution {
+    margin: -0.2rem 0 0.2rem 0; /* Adjust spacing to pull up */
+    font-size: 0.75rem;
+    font-weight: 400;
+    color: var(--color-text-subtle);
+    display: flex;
+    gap: 0.75rem;
+}
+
+.attribution-since {
+    color: var(--color-text-accent); /* Use accent color for date */
+    font-weight: 600;
+}
+
+.tagline {
+    font-size: 0.8rem;
+    color: var(--color-text-accent);
+    padding-left: 0.75rem;
+    border-left: 1px solid var(--color-text-accent);
+    font-weight: 400;
+    display: none; /* Hidden by default on mobile */
+    align-self: flex-end; /* Align to the end of the flex column (desktop view) */
+}
+
+.header-controls {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+}
+
+.header-btn {
+    padding: 0.5rem 1rem;
+    border-radius: var(--border-radius);
+    font-weight: 600;
+    cursor: pointer;
+    transition: all var(--transition-speed);
+    border: none;
+    font-size: 0.9rem;
+}
+
+.lang-switcher {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.lang-label {
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+#language-select {
+    background: var(--color-card-bg);
+    color: var(--color-text-light);
+    border: 1px solid #374151;
+    border-radius: 6px;
+    padding: 0.4rem;
+    cursor: pointer;
+    appearance: none; /* Hide default dropdown arrow */
+    background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2020%2020%22%20fill%3D%22none%22%20stroke%3D%22%23E5E7EB%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpolyline%20points%3D%226%209%2012%2015%2018%209%22%3E%3C%2Fpolyline%3E%3C%2Fsvg%3E");
+    background-repeat: no-repeat;
+    background-position: right 0.5rem center;
+    background-size: 0.8em;
+    padding-right: 1.5rem;
+}
+
+/* --- Main Container & Cards --- */
+.container {
+    flex-grow: 1;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2rem;
+    padding: 2rem 5vw;
+    max-width: 1400px;
+    width: 100%;
+    margin: 0 auto;
+}
+
+.card {
+    background-color: var(--color-card-bg);
+    padding: 2rem;
+    border-radius: var(--border-radius);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    border: 1px solid rgba(109, 40, 217, 0.3);
+}
+
+.card-title {
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-top: 0;
+    margin-bottom: 1.5rem;
+    border-bottom: 2px solid var(--color-primary-end);
+    display: inline-block;
+    padding-bottom: 0.5rem;
+}
+
+/* --- Form Styling --- */
+.form-group {
+    margin-bottom: 1.5rem;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+    color: var(--color-text-accent);
+}
+
+input[type="text"], input[type="password"], textarea, select {
+    width: 100%;
+    padding: 0.75rem;
+    border-radius: 8px;
+    border: 1px solid #374151;
+    background-color: #121025;
+    color: var(--color-text-light);
+    font-size: 1rem;
+    box-sizing: border-box;
+    transition: border-color var(--transition-speed);
+}
+
+input:focus, textarea:focus, select:focus {
+    border-color: var(--color-primary-end);
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.5);
+}
+
+textarea {
+    resize: vertical;
+}
+
+.settings-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 1.5rem;
+}
+
+/* Toggle Switch */
+.toggle-group {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: flex-start;
+}
+
+.toggle-switch {
+    position: relative;
+    display: inline-block;
+    width: 60px;
+    height: 34px;
+}
+
+.toggle-switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: #ccc;
+    transition: var(--transition-speed);
+    border-radius: 34px;
+}
+
+.slider:before {
+    position: absolute;
+    content: "";
+    height: 26px;
+    width: 26px;
+    left: 4px;
+    bottom: 4px;
+    background-color: white;
+    transition: var(--transition-speed);
+    border-radius: 50%;
+}
+
+input:checked + .slider {
+    background-color: var(--color-primary-end);
+}
+
+input:checked + .slider:before {
+    transform: translateX(26px);
+}
+
+/* --- Buttons --- */
+.primary-btn {
+    background: linear-gradient(90deg, var(--color-primary-start), var(--color-primary-end));
+    color: white;
+    box-shadow: 0 4px 10px rgba(109, 40, 217, 0.4);
+}
+
+.primary-btn:hover:not(:disabled) {
+    opacity: 0.9;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(59, 130, 246, 0.6);
+}
+
+.secondary-btn {
+    background-color: #4B5563;
+    color: white;
+}
+
+.secondary-btn:hover:not(:disabled) {
+    background-color: #6B7280;
+    transform: translateY(-1px);
+}
+
+.danger-btn {
+    background-color: var(--color-danger);
+    color: white;
+}
+
+.danger-btn:hover:not(:disabled) {
+    background-color: #B91C1C;
+}
+
+.success-btn {
+    background-color: var(--color-success);
+    color: white;
+}
+
+.success-btn:hover:not(:disabled) {
+    background-color: #059669;
+}
+
+.generate-btn {
+    width: 100%;
+    padding: 1rem;
+    font-size: 1.2rem;
+    font-weight: 700;
+    border: none;
+    border-radius: var(--border-radius);
+    cursor: pointer;
+    transition: all var(--transition-speed);
+}
+
+.generate-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
+
+/* Status Area */
+.status-area {
+    margin-top: 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    align-items: center;
+}
+
+.status-text {
+    font-style: italic;
+    color: var(--color-text-accent);
+    min-height: 1.2rem; /* Reserve space */
+}
+
+/* --- Output Styling --- */
+.video-preview-container {
+    position: relative;
+    width: 100%;
+    /* 16:9 ratio for the container, adjust on smaller screens */
+    padding-top: 56.25%; 
+    background-color: #000;
+    border-radius: var(--border-radius);
+    margin-bottom: 1.5rem;
+    overflow: hidden;
+}
+
+#video-preview {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: var(--border-radius);
+}
+
+.video-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.7);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: var(--border-radius);
+}
+
+.spinner {
+    border: 4px solid rgba(255, 255, 255, 0.3);
+    border-top: 4px solid var(--color-primary-end);
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+.output-actions {
+    display: flex;
+    gap: 1rem;
+    justify-content: flex-end;
+}
+
+.action-btn {
+    padding: 0.75rem 1.5rem;
+    border-radius: var(--border-radius);
+    font-weight: 600;
+    cursor: pointer;
+    transition: all var(--transition-speed);
+    border: none;
+}
+
+.action-btn i {
+    margin-right: 0.5rem;
+}
+
+.action-btn:disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
+
+/* --- Modal Styling --- */
+.modal {
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    background-color: rgba(0, 0, 0, 0.7);
+    backdrop-filter: blur(5px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity var(--transition-speed), visibility var(--transition-speed);
+}
+
+.modal.visible {
+    opacity: 1;
+    visibility: visible;
+}
+
+.modal-content {
+    background-color: var(--color-card-bg);
+    padding: 2rem;
+    border-radius: var(--border-radius);
+    width: 90%;
+    max-width: 500px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.7);
+    position: relative;
+    transform: translateY(-20px);
+    transition: transform var(--transition-speed);
+}
+
+.modal.visible .modal-content {
+    transform: translateY(0);
+}
+
+.modal-content h3 {
+    margin-top: 0;
+    font-size: 1.5rem;
+    color: var(--color-text-light);
+}
+
+.modal-content p {
+    font-size: 0.9rem;
+    color: #9CA3AF;
+    margin-bottom: 1.5rem;
+}
+
+#api-key-input {
+    margin-bottom: 1.5rem;
+}
+
+.close-btn {
+    color: #aaa;
+    float: right;
+    font-size: 28px;
+    font-weight: bold;
+    cursor: pointer;
+    position: absolute;
+    top: 10px;
+    right: 20px;
+}
+
+.close-btn:hover {
+    color: var(--color-danger);
+}
+
+.modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 1rem;
+}
+
+/* --- Notification Styling --- */
+.notification-area {
+    position: fixed;
+    top: 80px;
+    right: 20px;
+    z-index: 900;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.notification {
+    padding: 1rem 1.5rem;
+    border-radius: 8px;
+    font-weight: 600;
+    color: white;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    min-width: 250px;
+    opacity: 0;
+    transform: translateX(100%);
+    transition: all 0.5s ease-out;
+}
+
+.notification.show {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+.notification.success { background-color: var(--color-success); }
+.notification.failure { background-color: var(--color-danger); }
+.notification.warning { background-color: #FBBF24; }
+.notification.error { background-color: #C2410C; }
+
+/* --- Responsive Design --- */
+@media (min-width: 1024px) {
+    .container {
+        grid-template-columns: 2fr 3fr; /* Form slightly smaller than output */
+    }
+    .tagline {
+        display: block; /* Show tagline on desktop */
+    }
+    /* Adjust logo group for desktop alignment */
+    .logo-text-group {
+        flex-direction: row;
+        align-items: center;
+        gap: 1rem;
+    }
+    .logo-attribution {
+        margin: 0;
+        border-left: 1px solid var(--color-text-subtle);
+        padding-left: 1rem;
+    }
+}
+
+@media (max-width: 1023px) {
+     /* Ensure logo group stacks vertically on smaller devices */
+    .logo-text-group {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0;
+    }
+    .tagline {
+        display: none; /* Hide tagline on tablet/mobile to save space */
+    }
+}
+
+
+@media (max-width: 768px) {
+    .header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    .header-controls {
+        flex-direction: column;
+        width: 100%;
+        gap: 0.75rem;
+        margin-top: 1rem;
+        align-items: stretch;
+    }
+    .header-btn {
+        width: 100%;
+        text-align: center;
+    }
+    .lang-switcher {
+        justify-content: space-between;
+    }
+    .container {
+        padding: 1rem;
+        gap: 1.5rem;
+    }
+    .card {
+        padding: 1.5rem;
+    }
+    .settings-grid {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+    .output-actions {
+        flex-direction: column;
+    }
+    /* Adjust container padding to prevent horizontal scroll */
+    .header {
+        padding: 1rem;
+    }
+    .container {
+        padding: 1rem;
+    }
+}
+</style>
+
+<script>
+// script.js
+// --- PENTING: Penjelasan API Key ---
+// Veo3 API Key disimpan di LocalStorage peramban pengguna.
+// Kunci ini TIDAK PERNAH tersimpan di kode sumber.
+// Key akan diambil secara manual oleh JavaScript saat tombol Generate ditekan.
+
+// --- Konfigurasi Awal & Global State ---
+
+// Objek terjemahan multibahasa
+const translations = {
+  id: {
+    title: "VEO3 Studio",
+    tagline: "Pembuat Video Cerdas",
+    lang: "Bahasa",
+    key_button: "Masukkan API Key",
+    key_modal_title: "Masukkan API Key Veo3",
+    key_modal_placeholder: "Kunci rahasia Anda di sini...",
+    key_modal_save: "Simpan Kunci",
+    key_modal_close: "Tutup",
+    key_delete: "Hapus API Key",
+    form_title: "Pengaturan Pembuatan Video",
+    prompt_label: "Deskripsi Prompt Video",
+    prompt_placeholder: "Pemandangan kota futuristik di malam hari dengan mobil terbang, lampu neon, dan hujan gerimis.",
+    ratio_label: "Rasio Aspek",
+    resolution_label: "Resolusi",
+    duration_label: "Durasi (d)",
+    sound_label: "Suara ON/OFF",
+    generate: "Buat Video",
+    output_title: "Output Video",
+    download: "Unduh",
+    share: "Bagikan",
+    status_ready: "Siap untuk membuat.",
+    status_generating: "Sedang membuat video...",
+    notification_success: "Video berhasil dibuat!",
+    notification_failure: "Pembuatan gagal. Mohon periksa deskripsi atau coba lagi nanti.",
+    notification_key_required: "API Key Diperlukan: Mohon masukkan kunci Anda terlebih dahulu.",
+    notification_key_saved: "API Key berhasil disimpan.",
+    notification_key_removed: "API Key berhasil dihapus.",
+    notification_error_api: "Error API: Kunci tidak valid atau payload permintaan bermasalah.",
+    notification_download_mock: "Unduhan dimulai (Mock URL Video).",
+    notification_share_mock: "Tautan berbagi disalin (Mock URL Berbagi)."
+  },
+  en: {
+    title: "VEO3 Studio",
+    tagline: "Smart Video Creator",
+    lang: "Language",
+    key_button: "Enter API Key",
+    key_modal_title: "Enter Veo3 API Key",
+    key_modal_placeholder: "Your secret key here...",
+    key_modal_save: "Save Key",
+    key_modal_close: "Close",
+    key_delete: "Remove API Key",
+    form_title: "Video Generation Settings",
+    prompt_label: "Video Description Prompt",
+    prompt_placeholder: "A futuristic cityscape at night with flying cars, neon signs, and light rain.",
+    ratio_label: "Aspect Ratio",
+    resolution_label: "Resolution",
+    duration_label: "Duration (s)",
+    sound_label: "Sound ON/OFF",
+    generate: "Generate Video",
+    output_title: "Video Output",
+    download: "Download",
+    share: "Share",
+    status_ready: "Ready to create.",
+    status_generating: "Generating video...",
+    notification_success: "Video generated successfully!",
+    notification_failure: "Generation failed. Please check the prompt or try again later.",
+    notification_key_required: "API Key Required: Please enter your key first.",
+    notification_key_saved: "API Key saved successfully.",
+    notification_key_removed: "API Key removed.",
+    notification_error_api: "API Error: Invalid key or request payload.",
+    notification_download_mock: "Download initiated (Mock Video URL).",
+    notification_share_mock: "Share link copied (Mock Share URL)."
+  },
+  es: {
+    title: "VEO3 Studio",
+    tagline: "Creador de Video Inteligente",
+    lang: "Idioma",
+    key_button: "Ingresar Clave API",
+    key_modal_title: "Ingresar Clave API Veo3",
+    key_modal_placeholder: "Tu clave secreta aquí...",
+    key_modal_save: "Guardar Clave",
+    key_modal_close: "Cerrar",
+    key_delete: "Eliminar Clave API",
+    form_title: "Configuración de Generación de Video",
+    prompt_label: "Descripción del Prompt de Video",
+    prompt_placeholder: "Un paisaje urbano futurista de noche con coches voladores, letreros de neón y lluvia ligera.",
+    ratio_label: "Relación de Aspecto",
+    resolution_label: "Resolución",
+    duration_label: "Duración (s)",
+    sound_label: "Sonido ON/OFF",
+    generate: "Generar Video",
+    output_title: "Salida de Video",
+    download: "Descargar",
+    share: "Compartir",
+    status_ready: "Listo para crear.",
+    status_generating: "Generando video...",
+    notification_success: "¡Video generado con éxito!",
+    notification_failure: "Error en la generación. Por favor, revisa el prompt o inténtalo de nuevo.",
+    notification_key_required: "Se requiere Clave API: Por favor, ingrésala primero.",
+    notification_key_saved: "Clave API guardada correctamente.",
+    notification_key_removed: "Clave API eliminada.",
+    notification_error_api: "Error de API: Clave no válida o carga útil de solicitud incorrecta.",
+    notification_download_mock: "Descarga iniciada (URL de Video de Prueba).",
+    notification_share_mock: "Enlace compartido copiado (URL de Compartir de Prueba)."
+  },
+  fr: {
+    title: "VEO3 Studio",
+    tagline: "Créateur Vidéo Intelligent",
+    lang: "Langue",
+    key_button: "Entrer la Clé API",
+    key_modal_title: "Entrer la Clé API Veo3",
+    key_modal_placeholder: "Votre clé secrète ici...",
+    key_modal_save: "Sauvegarder la Clé",
+    key_modal_close: "Fermer",
+    key_delete: "Supprimer la Clé API",
+    form_title: "Paramètres de Génération Vidéo",
+    prompt_label: "Prompt de Description Vidéo",
+    prompt_placeholder: "Un paysage urbain futuriste de nuit avec des voitures volantes, des néons et une pluie légère.",
+    ratio_label: "Rapport d'Aspect",
+    resolution_label: "Résolution",
+    duration_label: "Durée (s)",
+    sound_label: "Son ON/OFF",
+    generate: "Générer la Vidéo",
+    output_title: "Sortie Vidéo",
+    download: "Télécharger",
+    share: "Partager",
+    status_ready: "Prêt à créer.",
+    status_generating: "Génération de la vidéo en cours...",
+    notification_success: "Vidéo générée avec succès !",
+    notification_failure: "Échec de la génération. Veuillez vérifier le prompt ou réessayer plus tard.",
+    notification_key_required: "Clé API Requise: Veuillez d'abord entrer votre clé.",
+    notification_key_saved: "Clé API sauvegardée avec succès.",
+    notification_key_removed: "Clé API supprimée.",
+    notification_error_api: "Erreur API: Clé invalide ou charge utile de requête incorrecte.",
+    notification_download_mock: "Téléchargement initié (URL Vidéo Maquette).",
+    notification_share_mock: "Lien de partage copié (URL de Partage Maquette)."
+  },
+  de: {
+    title: "VEO3 Studio",
+    tagline: "Intelligenter Video-Ersteller",
+    lang: "Sprache",
+    key_button: "API-Schlüssel eingeben",
+    key_modal_title: "Veo3 API-Schlüssel eingeben",
+    key_modal_placeholder: "Ihr geheimer Schlüssel hier...",
+    key_modal_save: "Schlüssel speichern",
+    key_modal_close: "Schließen",
+    key_delete: "API-Schlüssel entfernen",
+    form_title: "Video-Generierungseinstellungen",
+    prompt_label: "Video-Prompt-Beschreibung",
+    prompt_placeholder: "Eine futuristische Stadtlandschaft bei Nacht mit fliegenden Autos, Leuchtreklamen und leichtem Regen.",
+    ratio_label: "Seitenverhältnis",
+    resolution_label: "Auflösung",
+    duration_label: "Dauer (s)",
+    sound_label: "Ton AN/AUS",
+    generate: "Video generieren",
+    output_title: "Video-Ausgabe",
+    download: "Herunterladen",
+    share: "Teilen",
+    status_ready: "Bereit zum Erstellen.",
+    status_generating: "Video wird generiert...",
+    notification_success: "Video erfolgreich generiert!",
+    notification_failure: "Generierung fehlgeschlagen. Bitte überprüfen Sie den Prompt oder versuchen Sie es später erneut.",
+    notification_key_required: "API-Schlüssel erforderlich: Bitte geben Sie zuerst Ihren Schlüssel ein.",
+    notification_key_saved: "API-Schlüssel erfolgreich gespeichert.",
+    notification_key_removed: "API-Schlüssel entfernt.",
+    notification_error_api: "API-Fehler: Ungültiger Schlüssel oder fehlerhafte Anforderungsnutzlast.",
+    notification_download_mock: "Download gestartet (Mock-Video-URL).",
+    notification_share_mock: "Teilen-Link kopiert (Mock-Teilen-URL)."
+  },
+  pt: {
+    title: "VEO3 Studio",
+    tagline: "Criador de Vídeos Inteligente",
+    lang: "Idioma",
+    key_button: "Inserir Chave API",
+    key_modal_title: "Inserir Chave API Veo3",
+    key_modal_placeholder: "Sua chave secreta aqui...",
+    key_modal_save: "Salvar Chave",
+    key_modal_close: "Fechar",
+    key_delete: "Remover Chave API",
+    form_title: "Configurações de Geração de Vídeo",
+    prompt_label: "Descrição do Prompt de Vídeo",
+    prompt_placeholder: "Uma paisagem urbana futurista à noite com carros voadores, luzes de neon e chuva leve.",
+    ratio_label: "Proporção da Tela",
+    resolution_label: "Resolução",
+    duration_label: "Duração (s)",
+    sound_label: "Som LIGADO/DESLIGADO",
+    generate: "Gerar Vídeo",
+    output_title: "Saída de Vídeo",
+    download: "Baixar",
+    share: "Compartilhar",
+    status_ready: "Pronto para criar.",
+    status_generating: "Gerando vídeo...",
+    notification_success: "Vídeo gerado com sucesso!",
+    notification_failure: "A geração falhou. Por favor, verifique o prompt ou tente novamente mais tarde.",
+    notification_key_required: "Chave API Necessária: Por favor, insira sua chave primeiro.",
+    notification_key_saved: "Chave API salva com sucesso.",
+    notification_key_removed: "Chave API removida.",
+    notification_error_api: "Erro de API: Chave inválida ou payload de solicitação incorreta.",
+    notification_download_mock: "Download iniciado (URL de Vídeo Fictício).",
+    notification_share_mock: "Link de compartilhamento copiado (URL de Compartilhamento Fictício)."
+  },
+  zh: {
+    title: "VEO3 Studio",
+    tagline: "智能视频创建器",
+    lang: "语言",
+    key_button: "输入 API 密钥",
+    key_modal_title: "输入 Veo3 API 密钥",
+    key_modal_placeholder: "您的密钥在此...",
+    key_modal_save: "保存密钥",
+    key_modal_close: "关闭",
+    key_delete: "移除 API 密钥",
+    form_title: "视频生成设置",
+    prompt_label: "视频提示描述",
+    prompt_placeholder: "夜晚的未来城市景观，有飞行的汽车、霓虹灯和微雨。",
+    ratio_label: "纵横比",
+    resolution_label: "分辨率",
+    duration_label: "时长 (秒)",
+    sound_label: "声音 开/关",
+    generate: "生成视频",
+    output_title: "视频输出",
+    download: "下载",
+    share: "分享",
+    status_ready: "准备创建。",
+    status_generating: "正在生成视频...",
+    notification_success: "视频生成成功！",
+    notification_failure: "生成失败。请检查提示或稍后再试。",
+    notification_key_required: "需要 API 密钥：请先输入您的密钥。",
+    notification_key_saved: "API 密钥保存成功。",
+    notification_key_removed: "API 密钥已移除。",
+    notification_error_api: "API 错误：密钥无效或请求负载错误。",
+    notification_download_mock: "已开始下载（模拟视频 URL）。",
+    notification_share_mock: "分享链接已复制（模拟分享 URL）。"
+  },
+  ja: {
+    title: "VEO3 Studio",
+    tagline: "スマート動画クリエーター",
+    lang: "言語",
+    key_button: "APIキーを入力",
+    key_modal_title: "Veo3 APIキーを入力",
+    key_modal_placeholder: "ここにシークレットキーを入力...",
+    key_modal_save: "キーを保存",
+    key_modal_close: "閉じる",
+    key_delete: "APIキーを削除",
+    form_title: "動画生成設定",
+    prompt_label: "動画のプロンプト説明",
+    prompt_placeholder: "空飛ぶ車、ネオンサイン、小雨が降る夜の未来的な都市景観。",
+    ratio_label: "アスペクト比",
+    resolution_label: "解像度",
+    duration_label: "期間 (秒)",
+    sound_label: "サウンド ON/OFF",
+    generate: "動画を生成",
+    output_title: "動画出力",
+    download: "ダウンロード",
+    share: "共有",
+    status_ready: "作成準備完了。",
+    status_generating: "動画を生成中...",
+    notification_success: "動画が正常に生成されました！",
+    notification_failure: "生成に失敗しました。プロンプトを確認するか、後でもう一度お試しください。",
+    notification_key_required: "APIキーが必要です: まずキーを入力してください。",
+    notification_key_saved: "APIキーが正常に保存されました。",
+    notification_key_removed: "APIキーが削除されました。",
+    notification_error_api: "APIエラー: 無効なキーまたはリクエストペイロード。",
+    notification_download_mock: "ダウンロードを開始しました（モック動画URL）。",
+    notification_share_mock: "共有リンクがコピーされました（モック共有URL）。"
+  },
+  ar: {
+    title: "استوديو VEO3",
+    tagline: "منشئ الفيديو الذكي",
+    lang: "اللغة",
+    key_button: "إدخال مفتاح API",
+    key_modal_title: "أدخل مفتاح Veo3 API",
+    key_modal_placeholder: "مفتاحك السري هنا...",
+    key_modal_save: "حفظ المفتاح",
+    key_modal_close: "إغلاق",
+    key_delete: "حذف مفتاح API",
+    form_title: "إعدادات إنشاء الفيديو",
+    prompt_label: "وصف الفيديو المطلوب",
+    prompt_placeholder: "مشهد مدينة مستقبلية في الليل مع سيارات طائرة وعلامات نيون ومطر خفيف.",
+    ratio_label: "نسبة العرض",
+    resolution_label: "الدقة",
+    duration_label: "المدة (ث)",
+    sound_label: "الصوت تشغيل/إيقاف",
+    generate: "إنشاء فيديو",
+    output_title: "إخراج الفيديو",
+    download: "تحميل",
+    share: "مشاركة",
+    status_ready: "جاهز للإنشاء.",
+    status_generating: "جاري إنشاء الفيديو...",
+    notification_success: "تم إنشاء الفيديو بنجاح!",
+    notification_failure: "فشل الإنشاء. يرجى التحقق من الوصف أو المحاولة لاحقًا.",
+    notification_key_required: "مفتاح API مطلوب: يرجى إدخال مفتاحك أولاً.",
+    notification_key_saved: "تم حفظ مفتاح API بنجاح.",
+    notification_key_removed: "تم حذف مفتاح API.",
+    notification_error_api: "خطأ في API: مفتاح غير صالح أو حمولة طلب خاطئة.",
+    notification_download_mock: "تم بدء التحميل (رابط الفيديو الوهمي).",
+    notification_share_mock: "تم نسخ رابط المشاركة (رابط المشاركة الوهمي)."
+  }
+};
+
+let currentLanguage = localStorage.getItem('lang') || 'id';
+let apiKey = localStorage.getItem('veo3_api_key') || '';
+let isGenerating = false;
+
+// --- DOM Elements ---
+const langSelect = document.getElementById('language-select');
+const showKeyModalBtn = document.getElementById('show-key-modal-btn');
+const removeKeyBtn = document.getElementById('remove-key-btn');
+const apiKeyModal = document.getElementById('api-key-modal');
+const apiKeyInput = document.getElementById('api-key-input');
+const saveKeyBtn = document.getElementById('save-key-btn');
+const form = document.getElementById('video-generator-form');
+const promptInput = document.getElementById('prompt');
+const generateBtn = document.getElementById('generate-btn');
+const statusText = document.getElementById('status-text');
+const videoPreview = document.getElementById('video-preview');
+const videoLoadingOverlay = document.getElementById('video-loading-overlay');
+const downloadBtn = document.getElementById('download-btn');
+const shareBtn = document.getElementById('share-btn');
+const notificationArea = document.getElementById('notification-area');
+
+// --- Multilingual Functions ---
+
+/**
+ * Menerapkan terjemahan ke semua elemen dengan atribut data-lang-key.
+ * @param {string} lang Kode bahasa (id, en, es, fr, de, pt, zh, ja, ar)
+ */
+function applyTranslations(lang) {
+    const texts = translations[lang];
+    if (!texts) return;
+
+    document.querySelectorAll('[data-lang-key]').forEach(el => {
+        const key = el.getAttribute('data-lang-key');
+        if (texts[key]) {
+             if (el.tagName === 'INPUT' && el.type === 'password' && key === 'key_modal_placeholder') {
+                el.placeholder = texts[key];
+            } else if (el.tagName === 'TEXTAREA' && key === 'prompt_placeholder') {
+                el.placeholder = texts[key];
+            } else if (el.tagName === 'SELECT' && key === 'lang') {
+                // Skip select, label handled separately
+            } else {
+                el.textContent = texts[key];
+            }
+        }
+    });
+
+    // Handle HTML specific attributes/properties
+    promptInput.placeholder = translations[lang]['prompt_placeholder'];
+    apiKeyInput.placeholder = translations[lang]['key_modal_placeholder'];
+    document.querySelector('html').lang = lang;
+    
+    // Set RTL direction for Arabic, default LTR for others
+    if (lang === 'ar') {
+        document.body.style.direction = 'rtl';
+    } else {
+        document.body.style.direction = 'ltr';
+    }
+}
+
+/**
+ * Muat bahasa yang tersimpan di localStorage saat startup.
+ */
+function loadLanguage() {
+    langSelect.value = currentLanguage;
+    applyTranslations(currentLanguage);
+}
+
+// --- API Key Modal & Storage Functions ---
+
+/**
+ * Tampilkan modal API Key.
+ * @param {string} modalId ID modal (hanya 'api-key-modal' saat ini)
+ */
+function showModal(modalId) {
+    const modal = document.getElementById(modalId);
+    if (modal) {
+        // Pre-fill input with current key if it exists
+        if (modalId === 'api-key-modal') {
+             apiKeyInput.value = apiKey;
+        }
+        modal.classList.add('visible');
+        modal.classList.remove('hidden');
+    }
+}
+
+/**
+ * Sembunyikan modal API Key.
+ * @param {string} modalId ID modal (hanya 'api-key-modal' saat ini)
+ */
+function hideModal(modalId) {
+    const modal = document.getElementById(modalId);
+    if (modal) {
+        modal.classList.add('hidden');
+        modal.classList.remove('visible');
+        // Clear input after close (for security)
+        apiKeyInput.value = '';
+    }
+}
+
+/**
+ * Simpan API Key ke localStorage.
+ */
+function saveApiKey() {
+    const newKey = apiKeyInput.value.trim();
+    if (newKey) {
+        localStorage.setItem('veo3_api_key', newKey);
+        apiKey = newKey;
+        updateApiKeyUI(true);
+        hideModal('api-key-modal');
+        showNotification(translations[currentLanguage]['notification_key_saved'], 'success');
+    } else {
+        showNotification(translations[currentLanguage]['key_modal_placeholder'] || "API Key tidak boleh kosong.", 'warning');
+    }
+}
+
+/**
+ * Hapus API Key dari localStorage.
+ */
+function removeApiKey() {
+    localStorage.removeItem('veo3_api_key');
+    apiKey = '';
+    updateApiKeyUI(false);
+    showNotification(translations[currentLanguage]['notification_key_removed'], 'warning');
+}
+
+/**
+ * Perbarui tampilan tombol API Key berdasarkan status kunci.
+ * @param {boolean} hasKey Status kunci API (true/false)
+ */
+function updateApiKeyUI(hasKey) {
+    if (hasKey) {
+        showKeyModalBtn.classList.add('hidden');
+        removeKeyBtn.classList.remove('hidden');
+    } else {
+        showKeyModalBtn.classList.remove('hidden');
+        removeKeyBtn.classList.add('hidden');
+    }
+}
+
+// --- Notification Handler ---
+
+/**
+ * Menampilkan notifikasi popup yang elegan.
+ * @param {string} message Pesan yang akan ditampilkan.
+ * @param {('success'|'failure'|'warning'|'error')} type Tipe notifikasi.
+ */
+function showNotification(message, type) {
+    const notif = document.createElement('div');
+    notif.className = `notification ${type}`;
+    // Tambahkan ikon
+    let icon = '';
+    if (type === 'success') icon = '<i class="fas fa-check-circle"></i> ';
+    if (type === 'failure' || type === 'error') icon = '<i class="fas fa-times-circle"></i> ';
+    if (type === 'warning') icon = '<i class="fas fa-exclamation-triangle"></i> ';
+
+    notif.innerHTML = icon + message;
+
+    notificationArea.appendChild(notif);
+
+    // Tampilkan
+    setTimeout(() => {
+        notif.classList.add('show');
+    }, 10);
+
+    // Hilangkan setelah 5 detik
+    setTimeout(() => {
+        notif.classList.remove('show');
+        notif.addEventListener('transitionend', () => notif.remove());
+    }, 5000);
+}
+
+// --- Video Generation Logic (Simulated) ---
+
+/**
+ * Mengaktifkan/menonaktifkan status loading dan UI terkait.
+ * @param {boolean} isLoading Status loading
+ */
+function setLoadingState(isLoading) {
+    isGenerating = isLoading;
+    generateBtn.disabled = isLoading;
+    promptInput.disabled = isLoading;
+    
+    // Update button text and icon
+    generateBtn.innerHTML = isLoading 
+        ? `<i class="fas fa-spinner fa-spin"></i> ${translations[currentLanguage]['status_generating']}`
+        : translations[currentLanguage]['generate'];
+        
+    statusText.textContent = isLoading 
+        ? translations[currentLanguage]['status_generating']
+        : translations[currentLanguage]['status_ready'];
+    
+    if (isLoading) {
+        videoLoadingOverlay.classList.remove('hidden');
+    } else {
+        videoLoadingOverlay.classList.add('hidden');
+    }
+}
+
+/**
+ * Fungsi untuk simulasi pemanggilan API Veo3.
+ * Menggantikan fetch() ke API Veo3 yang sebenarnya.
+ */
+async function mockVeo3ApiCall(payload, key) {
+    console.log("Simulating API call with payload:", payload);
+    console.log("Using API Key:", key.substring(0, 4) + '...');
+
+    // Simulasi latency 3-7 detik
+    const latency = Math.random() * 4000 + 3000;
+    await new Promise(resolve => setTimeout(resolve, latency));
+
+    // 1. Cek API Key
+    if (!key || key.length < 10) {
+        throw new Error(translations[currentLanguage]['notification_error_api']);
+    }
+
+    // 2. Simulasi keberhasilan atau kegagalan (80% sukses)
+    const success = Math.random() < 0.8;
+
+    if (success) {
+        // Simulasi URL video hasil (Placeholder video)
+        const mockVideoUrl = 'https://www.w3schools.com/html/mov_bbb.mp4';
+        return { 
+            videoUrl: mockVideoUrl,
+            status: 'success',
+            jobId: 'VEO-' + Date.now()
+        };
+    } else {
+        // Simulasi kegagalan
+        throw new Error(translations[currentLanguage]['notification_failure']);
+    }
+}
+
+/**
+ * Handle proses pembuatan video saat form disubmit.
+ */
+async function handleGenerate(event) {
+    event.preventDefault();
+
+    if (isGenerating) return;
+
+    // 1. Validasi API Key
+    const currentKey = localStorage.getItem('veo3_api_key');
+    if (!currentKey) {
+        showNotification(translations[currentLanguage]['notification_key_required'], 'warning');
+        return;
+    }
+
+    const prompt = promptInput.value.trim();
+    if (!prompt) {
+        showNotification(translations[currentLanguage]['prompt_placeholder'] || "Prompt deskripsi video tidak boleh kosong.", 'warning');
+        return;
+    }
+
+    const payload = {
+        prompt: prompt,
+        ratio: document.getElementById('ratio').value,
+        resolution: document.getElementById('resolution').value,
+        duration: document.getElementById('duration').value,
+        sound: document.getElementById('sound-toggle').checked,
+    };
+    
+    setLoadingState(true);
+    
+    // Nonaktifkan tombol output
+    downloadBtn.disabled = true;
+    shareBtn.disabled = true;
+    
+    try {
+        // 2. Panggil (Simulasi) API
+        const result = await mockVeo3ApiCall(payload, currentKey);
+
+        if (result.status === 'success') {
+            // 3. Update Output UI
+            videoPreview.src = result.videoUrl;
+            videoPreview.load();
+            
+            // Atur tombol output
+            downloadBtn.onclick = () => handleDownload(result.videoUrl);
+            shareBtn.onclick = () => handleShare(result.jobId);
+            downloadBtn.disabled = false;
+            shareBtn.disabled = false;
+
+            showNotification(translations[currentLanguage]['notification_success'], 'success');
+        } else {
+            // Ini seharusnya ditangkap oleh throw Error di mockVeo3ApiCall
+            showNotification(translations[currentLanguage]['notification_failure'], 'failure');
+        }
+
+    } catch (error) {
+        console.error("Generation Error:", error.message);
+        showNotification(error.message, 'error');
+        // Reset video state if failed
+        videoPreview.src = '';
+    } finally {
+        setLoadingState(false);
+    }
+}
+
+// --- Output Action Handlers ---
+
+/**
+ * Handle proses download video (simulasi).
+ * @param {string} url URL video
+ */
+function handleDownload(url) {
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'veo3_video_' + Date.now() + '.mp4';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    showNotification(translations[currentLanguage]['notification_download_mock'], 'success');
+}
+
+/**
+ * Handle proses share link (simulasi).
+ * @param {string} jobId ID pekerjaan
+ */
+function handleShare(jobId) {
+    const mockShareUrl = `https://veo3.studio/share?id=${jobId}`;
+    try {
+        // Menggunakan execCommand('copy') sebagai fallback yang lebih kompatibel di iFrame
+        const tempInput = document.createElement('input');
+        tempInput.value = mockShareUrl;
+        document.body.appendChild(tempInput);
+        tempInput.select();
+        document.execCommand('copy');
+        document.body.removeChild(tempInput);
+
+        showNotification(translations[currentLanguage]['notification_share_mock'], 'success');
+    } catch (err) {
+        console.error('Could not copy text: ', err);
+        showNotification('Gagal menyalin tautan.', 'error');
+    }
+}
+
+
+// --- Event Listeners and Initialization ---
+document.addEventListener('DOMContentLoaded', () => {
+    // 1. Muat Bahasa dan Perbarui UI API Key
+    loadLanguage();
+    updateApiKeyUI(!!apiKey);
+    
+    // 2. Language Switcher
+    langSelect.addEventListener('change', (e) => {
+        currentLanguage = e.target.value;
+        localStorage.setItem('lang', currentLanguage);
+        applyTranslations(currentLanguage);
+        // Refresh status text after language change
+        statusText.textContent = translations[currentLanguage]['status_ready'];
+    });
+
+    // 3. API Key Modal Actions
+    showKeyModalBtn.addEventListener('click', () => showModal('api-key-modal'));
+    saveKeyBtn.addEventListener('click', saveApiKey);
+    removeKeyBtn.addEventListener('click', removeApiKey);
+    
+    // Close modal when clicking outside
+    apiKeyModal.addEventListener('click', (e) => {
+        if (e.target === apiKeyModal) {
+            hideModal('api-key-modal');
+        }
+    });
+
+    // 4. Video Generator Form Submission
+    form.addEventListener('submit', handleGenerate);
+});
+</script>
+</body>
+</html>
